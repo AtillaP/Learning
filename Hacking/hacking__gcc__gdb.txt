@@ -1,0 +1,47 @@
+gcc firstpgm.c                 --> compile firstpgm.c
+gcc -g firstpgm.c -o firstpgm  --> compile firstpgm.c and name of executable should firstpgm
+gcc -g firstpgm.c              --> same, plus include extra debugging information, which will give access to the source code
+
+objdump -D a.out                              --> examine the compiled binary in assembly
+objdump -D a.out | grep -A20 main.:           --> examine the last 20 lines of the binary after the main expression
+objdump -M intel -D a.out | grep -A20 main.:  --> same, just in Intel format
+
+gdb -q ./a.out           --> start the binary with GNU Debugger
+(gdb) break main         --> set a breakpoint onto the line of main function
+(gdb) run                --> start the binary in the gdb
+(gdb) info registers     --> examine registers
+(gdb) i r                --> same
+(gdb) info register rip  --> examine register rip (like eip but this is on AMD64 - Linux)
+(gdb) i r rip            --> same
+(gdb) quit               --> quit gdb
+(gdb) list               --> print C-code
+(gdb) disassemble main   --> disassemble main function
+(gdb) x/o $rip         --> examine rip register values in octal
+(gdb) x/x $rip         --> examine rip register values in hexadecimal
+(gdb) x/u $rip         --> examine rip register values in unsigned, std decimal
+(gdb) x/t $rip         --> examine rip register values in binary
+(gdb) x/8xb $rip         --> examine rip register values, write single bytes (8 times, be aware of endiannes!)
+(gdb) x/8xh $rip         --> examine rip register values, write a halfword = 2 bytes (8 times, be aware of endiannes!)
+(gdb) x/8xw $rip         --> examine rip register values, write a word = 4 bytes (8 times, be aware of endiannes!)
+(gdb) x/8xg $rip         --> examine rip register values, write a giant = 8 bytes (8 times, be aware of endiannes!)
+(gdb) x/3i $rip        --> examine the rip register, i stands for instruction, 3 stands for the next 3 instructions
+(gdb) x/7xb $rip       --> examine to display rip register
+
+(gdb) continue         --> continue after a breakpoint
+(gdb) cont             --> continue after a breakpoint
+(gdb) bt               --> backtrace the stack
+(gdb) bt full          --> full backtrace
+
+(gdb) x/20gx argv      --> nézz meg 20 darab 8 byte-os értéket hex formátumban az argv címétől kezdve
+(gdb) run test         --> gdb test run
+(gdb) where            --> if failure message shown by gdb, it shows where it is come from
+
+gdb -q                            --> start the GNU Debugger wo any binary
+(gdb) set dis intel               --> set gdb disassembly to intel format
+echo "set dis intel" > ~/.gdbinit --> same, but write into the .gdbinit file to configure gdb finally
+
+bc -ql
+
+
+
+
