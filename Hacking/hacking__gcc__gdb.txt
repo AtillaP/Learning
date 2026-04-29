@@ -43,5 +43,7 @@ echo "set dis intel" > ~/.gdbinit --> same, but write into the .gdbinit file to 
 bc -ql
 
 
+gcc -m32 auth_overflow2.c -o b32_auth_overflow   --> compile for 32 bit architecture
+
 
 
